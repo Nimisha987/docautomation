@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Receipt {{ receipt_number }} — makewithus® </title>
+<style>
+
+@font-face {
+  font-family: 'TT Hoves';
+  src: url('/static/fonts/tt_hoves_pro/regular.ttf') format('truetype');
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: 'TT Hoves';
+  src: url('/static/fonts/tt_hoves_pro/medium.ttf') format('truetype');
+  font-weight: 500;
+}
+
+@font-face {
+  font-family: 'TT Hoves';
+  src: url('/static/fonts/tt_hoves_pro/bold.ttf') format('truetype');
+  font-weight: 700;
+}
+
+@font-face {
+  font-family: 'TT Hoves';
+  src: url('/static/fonts/tt_hoves_pro/extrabold.ttf') format('truetype');
+  font-weight: 800;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+@page {
+  size: A4;
+  margin: 0;
+}
+html, body {
+  background: #888;
+  font-family: 'TT Hoves', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+body,
+.page,
+table,
+td,
+th,
+span,
+p,
+div {
+  font-family: 'TT Hoves', sans-serif !important;
+  font-weight: 400;
+}
+
+.page {
+  width: 210mm;
+  height: 297mm;
+  background: #fff;
+  margin: 24px auto;
+  padding: 9mm 11mm 8mm 11mm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+.logo-wrapper {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 2mm;
+  margin-bottom: 8mm;
+}
+
+.meta-left {
+  display: grid;
+  grid-template-columns: auto auto;
+  column-gap: 5mm;
+  row-gap: 0;
+  align-items: start;
+}
+
+.mk {
+  font-size: 9.9pt;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.0em;
+  line-height: 1;
+  color: #000;
+  white-space: nowrap;
+}
+
+.mv {
+  font-size: 9.9pt;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: #000;
+}
+
+.meta-right { text-align: right; }
+.meta-right p {
+  font-size: 9.9pt;
+  font-weight: 100;
+  text-transform: uppercase;
+  letter-spacing: -0em;
+  line-height: 1;
+  color: #000;
+}
+
+.kv-block { margin-bottom: 8mm; }
+.kv-row {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 4mm;
+}
+.kv-row .rk {
+  font-size: 10.5pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #e8190e;
+  min-width: 48mm;
+  white-space: nowrap;
+}
+.kv-row .rv {
+  font-size: 10.5pt;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #000;
+}
+
+.inv-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+
+.inv-table thead th {
+  font-size: 9.9pt;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #000;
+  padding: 2.8mm 0 2.5mm 0;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+  text-align: left;
+}
+.inv-table thead th.r { text-align: right; }
+
+.inv-table tbody td {
+  font-size: 9.9pt;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #000;
+  padding: 1.5mm 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 0.7px solid #7f7f7f;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.inv-table tbody td:first-child {
+  padding-right: 4mm;
+}
+.inv-table tbody td.r { text-align: right; }
+.inv-table tbody tr.sp td { height: 12mm; }
+
+.inv-table tfoot td {
+  font-size: 9.9pt;
+  font-weight: 400;
+  color: #000;
+  padding: 2mm 0;
+}
+.inv-table tfoot tr.sub-row td { border-top: 1px solid #000; }
+.inv-table tfoot tr.tot-row td {
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+  font-weight: 400;
+}
+.inv-table tfoot td.lc {
+  font-size: 9.9pt;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: right;
+  padding-right: 5mm;
+}
+.inv-table tfoot td.ac {
+  text-align: right;
+  white-space: nowrap;
+}
+.inv-table tfoot tr.tot-row td.ac { font-weight: 400; }
+.price-bold {
+  font-family: 'TT Hoves';
+  font-weight: 800 !important;
+}
+
+.bottom-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 5mm;
+}
+
+.sum-left .srow { display: flex; line-height: 1; margin-bottom: 3mm; gap: 4mm; }
+.sum-left .srow .sk {
+  font-size: 9.9pt;
+  font-weight: 400;
+  color: #000;
+  min-width: 42mm;
+  text-transform: uppercase;
+}
+.sum-left .srow .sv {
+  font-size: 9.9pt;
+  font-weight: 400;
+  color: #000;
+  text-transform: uppercase;
+}
+
+.sum-right { text-align: right; }
+.sum-right .srow { display: flex; line-height: 1.6; margin-bottom: 3mm; }
+.sum-right .sk {
+  font-size: 9.9pt;
+  font-weight: 400;
+  color: #000;
+  text-transform: uppercase;
+}
+.sum-right .sv {
+  font-size: 9.9pt;
+  font-weight: 700;
+  color: #000;
+  text-transform: uppercase;
+}
+
+.note-block {
+  margin-top: 6mm;
+  padding-bottom: 4mm;
+  border-bottom: 0.7px solid #000;
+}
+.note-block .nk {
+  font-size: 9.9pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #e8190e;
+  margin-bottom: 2mm;
+  display: block;
+}
+.note-block p {
+  font-size: 9.5pt;
+  font-weight: 400;
+  color: #000;
+  line-height: 1.5;
+}
+.note-block p strong { font-weight: 800; }
+
+.pay-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 7mm;
+}
+.paid-line{
+    width:100%;
+    margin:4mm 0;
+    border:0;
+    border-top:1px solid #000;
+}
+
+.pay-note {
+  font-size: 9.9pt;
+  font-weight: 400;
+  color: #000;
+  line-height: 1;
+  max-width: 85mm;
+  letter-spacing: -0.01em;
+}
+.pay-note strong {
+  font-weight: 800;
+}
+.pstatus {
+  display: block;
+  text-align: right;
+  margin-top: 5mm;
+  line-height: 1.4;
+}
+
+.pstatus b {
+  font-size: 9.9pt;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #e8190e;
+}
+
+.pstatus br + span {
+  display: inline-block;
+  margin-top: 1mm;
+}
+.bank-info {
+  font-size: 9.9pt;
+  font-weight: 400;
+  color: #000;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-right:20mm;
+}
+.bank-info span { display: block; }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 4mm;
+}
+.foot span {
+  font-size: 9.9pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.em;
+  color: #000;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  html, body {
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .page {
+    margin: 0 !important;
+    box-shadow: none !important;
+    width: 210mm !important;
+    height: 297mm !important;
+  }
+  [contenteditable] {
+    outline: none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <img src="/static/images/makewithus.png" alt="MakeWithUs Logo">
+
+  <div class="meta-row">
+    <div class="meta-left">
+
+      <span class="mk">Receipt No.</span>
+      <span class="mv" contenteditable="true">
+        {{ receipt_number or 'Receipt Number from [RWC000]' }}
+      </span>
+
+      <span class="mk">Date</span>
+      <span class="mv" contenteditable="true">
+        {{ date or 'DD/MM/YYYY' }}
+      </span>
+
+      <span class="mk">For Service</span>
+      <span class="mv" contenteditable="true">
+        {{ service_name or '—' }}
+      </span>
+
+      <span class="mk">Payment Mode</span>
+      <span class="mv" contenteditable="true">
+        {{ payment_mode or '—' }}
+      </span>
+
+    </div>
+
+    <div class="meta-right">
+      <p>Trivandrum</p>
+      <p>Kerala</p>
+      <p>India</p>
+    </div>
+  </div>
+
+  <div class="kv-block">
+
+    <div class="kv-row">
+      <span class="rk">Received From:</span>
+      <span class="rv" contenteditable="true">{{ client_name or 'CLIENT NAME' }}</span>
+    </div>
+
+    <div class="kv-row">
+      <span class="rk">Amount Received:</span>
+      <span class="rv" contenteditable="true">
+        ₹ {{ amount_received or 'XX,XXX' }}{% if amount_in_words %} ({{ amount_in_words }}){% endif %}
+      </span>
+    </div>
+
+    <div class="kv-row">
+      <span class="rk">Payment Mode:</span>
+      <span class="rv" contenteditable="true">{{ payment_mode or '—' }}</span>
+    </div>
+
+    <div class="kv-row">
+      <span class="rk">For Service:</span>
+      <span class="rv" contenteditable="true">{{ service_name or '—' }}</span>
+    </div>
+
+    <div class="kv-row">
+      <span class="rk">Balance:</span>
+      <span class="rv" contenteditable="true">₹ {{ balance if balance is defined else 'XX,XXX' }}</span>
+    </div>
+
+  </div>
+
+  <table class="inv-table">
+
+    <thead>
+      <tr>
+        <th style="width:50%;">Description</th>
+        <th class="r" style="width:12%;">Hours</th>
+        <th class="r" style="width:19%;">Unit Price</th>
+        <th class="r" style="width:19%;">Amount</th>
+      </tr>
+    </thead>
+
+    <tbody>
+
+      {% for item in (line_items or [{'description': 'Payment Receipt', 'hours': '-', 'unit_price': '-', 'amount': amount_received}]) %}
+      <tr>
+
+        <td>
+          {{ item.description | upper }}
+        </td>
+
+        <td class="r">
+          {{ item.hours or '-' }}
+        </td>
+
+        <td class="r">
+          {% if item.unit_price and item.unit_price != '-' %}
+  ₹{{ item.unit_price }}
+{% else %}
+  -
+{% endif %}
+        </td>
+
+        <td class="r">
+  {% if item.amount %}
+    ₹{{ item.amount }}
+  {% else %}
+    XXXXX
+  {% endif %}
+</td>
+
+      </tr>
+      {% endfor %}
+
+      <tr class="sp">
+        <td colspan="4"></td>
+      </tr>
+
+    </tbody>
+
+    <tfoot>
+
+      <tr class="sub-row">
+        <td colspan="2"></td>
+        <td class="lc">Subtotal</td>
+        <td class="ac">
+          <span class="amount-bold">
+            {{ subtotal_display or 'XXXXXX' }}
+          </span>
+        </td>
+      </tr>
+
+      {% if (gst_percent | float) > 0 %}
+      <tr>
+        <td colspan="2"></td>
+        <td class="lc">GST</td>
+        <td class="ac">
+          <span class="amount-bold">{{ gst_amount_display or '₹0' }}</span>
+        </td>
+      </tr>
+      {% endif %}
+
+      <tr class="tot-row">
+        <td colspan="2"></td>
+        <td class="lc">Total</td>
+        <td class="ac">
+          <span class="price-bold">
+            {{ total_display or 'XXXXXX' }}
+          </span>
+        </td>
+      </tr>
+
+    </tfoot>
+
+  </table>
+
+  <div class="bottom-strip">
+
+    <div class="sum-left">
+
+      <div class="srow">
+        <span class="sk">Project</span>
+        <span class="sv" contenteditable="true">
+          {{ service_name or project_name or '—' }}
+        </span>
+      </div>
+
+      <!-- {% if (gst_percent | float) > 0 %}
+      <div class="srow">
+        <span class="sk">Tax/GST</span>
+        <span class="sv" contenteditable="true">
+          {{ gst_percent }}%
+        </span>
+      </div>
+      {% endif %} -->
+      <div class="srow">
+  <span class="sk">Tax/GST</span>
+  <span class="sv" contenteditable="true">
+    {{ gst_percent | default(0, true) }}%
+  </span>
+</div>
+
+      <div class="srow">
+        <span class="sk">Balance After Payment</span>
+        <span class="sv" contenteditable="true">
+          ₹ {{ balance if balance is defined else 'XX,XXX' }}
+        </span>
+      </div>
+
+    </div>
+
+    <div class="sum-right">
+
+      <div class="srow" style="justify-content:flex-end; gap: 4mm;">
+        <span class="sk">Payment Status</span>
+        <span class="sv" contenteditable="true">{{ (payment_status or 'PAID') | upper }}</span>
+      </div>
+
+      <div class="srow" style="justify-content:flex-end; gap: 4mm;">
+        <span class="sk">Paid On</span>
+        <span class="sv" contenteditable="true">{{ paid_on or 'DD MONTH YYYY' }}</span>
+      </div>
+     
+     
+
+    </div>
+    
+    
+
+  </div>
+  <hr class="paid-line">
+  <span class="pstatus">
+  <span contenteditable="true">
+    <b>{{ (payment_status or 'PAID/UNPAID') | upper }}</b>
+    <b>WITH DATE</b>
+  </span>
+  <br>
+  <span contenteditable="true">
+    <b>[{{ paid_on or 'DD/MM/YYYY' }}]</b>
+  </span>
+</span>
+
+  <div class="note-block">
+    <span class="nk">Note:</span>
+    <p>This receipt acknowledges the payment received against the above-mentioned service.</p>
+    <p>The remaining balance, if any, shall be payable as per the agreed project schedule.</p>
+    <p>This receipt serves as an official confirmation of payment received by <strong>makewithus®.</strong></p>
+  </div>
+
+  <div class="pay-row">
+
+    <div class="pay-note">
+      All the information about the mode of payment,
+      will be given to you the respective people
+      accordingly to the client from
+      <strong>makewithus®.</strong>
+    </div>
+
+    <div class="bank-info">
+
+      <span>
+        Bank:
+        <span contenteditable="true">
+          {{ bank_name or 'SBI / UPI' }}
+        </span>
+      </span>
+
+      <span contenteditable="true">
+        {{ (client_name or 'NAME OF THE COMPANY/PERSON') | upper }}
+      </span>
+
+      <span contenteditable="true">
+        {{ client_phone or 'PERSON PHONE NO.' }}
+      </span>
+
+      <span contenteditable="true">
+        {{ upi_phone or 'UPI PHONE NO.' }}
+      </span>
+
+      <span contenteditable="true">
+        {{ upi_id or 'UPI ID' }}
+      </span>
+
+    </div>
+
+  </div>
+
+  <div class="foot">
+    <span>©Makewithus 2026</span>
+    <span>Makewithus.in</span>
+    <span>Trivandrum, Kerala, Trivandrum</span>
+  </div>
+
+</div>
+
+<script>
+  window.addEventListener("load", function () {
+    const params = new URLSearchParams(window.location.search);
+    const autoPrint = params.get("autoprint");
+
+    if (autoPrint === "1") {
+      document.fonts.ready.then(function () {
+        setTimeout(function () {
+          window.print();
+        }, 500);
+      });
+    }
+  });
+</script>
+</body>
+</html>
